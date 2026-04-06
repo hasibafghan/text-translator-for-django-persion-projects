@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+  <div class="container mt-5">
+    <div class="text-center">
+      <h1>{% trans "Welcome to the Translation App" %}</h1>
+      <p>{% trans "This is a simple Django application for translating text." %}</p>
+    </div>
+    <div class="card">
+      <div class="card-header">Quote</div>
+      <div class="card-body">
+        {% for post in posts %}
+          <figure>
+            <blockquote class="blockquote">
+              <p>{{ post.content }}</p>
+            </blockquote>
+            <figcaption class="blockquote-footer">
+              Source Title <cite title="Source Title">{{ post.title }} - {{ post.created_at }} - {{ post.category.name }}</cite>
+            </figcaption>
+          </figure>
+          <hr />
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+{% endblock %}
